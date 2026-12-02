@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A User-Controlled Content Protection Standard</title>
+<meta name="description" content="A proposal for a shared, operating-system-level standard that lets any user decide what content their own devices are allowed to show them — and have the device actually enforce it.">
+<meta name="author" content="testingcurator">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{
+    --bg:#fbfaf7;
+    --panel:#ffffff;
+    --ink:#17191c;
+    --muted:#5b6168;
+    --line:#e7e4dc;
+    --accent:#1f6f5c;      /* deep green */
+    --accent-soft:#e7f1ed;
+    --warn:#8a5a12;
+    --warn-soft:#f6eede;
+    --maxw:720px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1113; --panel:#15181b; --ink:#eceef0; --muted:#9aa1a8;
+      --line:#262a2f; --accent:#4fb79c; --accent-soft:#17241f; --warn:#d7a650; --warn-soft:#241d10;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1113; --panel:#15181b; --ink:#eceef0; --muted:#9aa1a8;
+    --line:#262a2f; --accent:#4fb79c; --accent-soft:#17241f; --warn:#d7a650; --warn-soft:#241d10;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.1px;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+  header.site{padding:72px 0 28px}
+  .eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 18px}
+  h1{
+    font-size:clamp(30px,6vw,44px); line-height:1.12; letter-spacing:-.02em;
+    font-weight:800; margin:0 0 20px;
+  }
+  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--muted); margin:0 0 34px; max-width:40ch}
+  blockquote.principle{
+    margin:0 0 10px; padding:22px 24px; background:var(--accent-soft);
+    border-left:4px solid var(--accent); border-radius:0 10px 10px 0;
+    font-size:clamp(18px,2.4vw,21px); font-weight:600; color:var(--ink);
+  }
+  .byline{color:var(--muted); font-size:14px; margin:14px 0 0}
+  main{padding:8px 0 40px}
+  section{padding:34px 0; border-top:1px solid var(--line)}
+  h2{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 20px}
+  h3{font-size:21px; letter-spacing:-.01em; margin:0 0 8px}
+  p{margin:0 0 16px}
+  .one-line{font-size:clamp(19px,2.6vw,23px); font-weight:650; line-height:1.4}
+  ul.cases{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  ul.cases li{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px; font-size:15.5px;
+  }
+  ul.cases li b{display:block; margin-bottom:2px}
+  ul.cases li span{color:var(--muted)}
+  /* funnel */
+  ol.funnel{list-style:none; counter-reset:step; margin:0; padding:0; display:grid; gap:14px}
+  ol.funnel li{
+    counter-increment:step; position:relative;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:18px 18px 18px 64px;
+  }
+  ol.funnel li::before{
+    content:counter(step); position:absolute; left:16px; top:16px;
+    width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ol.funnel li::before{color:#0f1113}}
+  :root[data-theme="dark"] ol.funnel li::before{color:#0f1113}
+  ol.funnel .role{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  ol.funnel h3{margin:2px 0 6px}
+  ol.funnel p{margin:0; font-size:15.5px; color:var(--muted)}
+  .pinnacle{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset}
+  table.cats{width:100%; border-collapse:collapse; font-size:15px; margin-top:4px}
+  table.cats th,table.cats td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  table.cats th{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  table.cats td:first-child{font-weight:700; white-space:nowrap}
+  .durations{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .durations span{font-size:13px; padding:5px 11px; border:1px solid var(--line); border-radius:999px; color:var(--muted)}
+  .callout{background:var(--accent-soft); border-radius:12px; padding:18px 20px; font-size:16px}
+  .limits{background:var(--warn-soft); border-radius:12px; padding:18px 20px; font-size:15.5px}
+  .limits b{color:var(--warn)}
+  footer{border-top:1px solid var(--line); padding:30px 0 70px; color:var(--muted); font-size:13.5px}
+  footer .draft{display:inline-block; padding:3px 10px; border:1px solid var(--line); border-radius:999px; margin-bottom:12px; letter-spacing:.06em; text-transform:uppercase; font-size:11.5px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <p class="eyebrow">A proposal, open for discussion</p>
+    <h1>The user should decide what their device is allowed to show them.</h1>
+    <p class="lede">A shared, operating-system-level standard for user-controlled content protection — and a device that actually enforces the choice.</p>
+    <blockquote class="principle">Technology should make it easier for human beings to live according to their values, not make them fight their devices to do so.</blockquote>
+    <p class="byline">by testingcurator · working draft</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>The idea, in one line</h2>
+      <p class="one-line">Let a person choose what they never want to see — and let the operating system, not a pile of blocker apps, be the thing that enforces it.</p>
+    </section>
+
+    <section>
+      <h2>Who this is for</h2>
+      <p>Different people, different reasons — the same underlying need: a device that respects their decision.</p>
+      <ul class="cases">
+        <li><b>Someone avoiding graphic violence</b><span>Wants to browse, watch and scroll without being ambushed by gore.</span></li>
+        <li><b>A parent</b><span>Wants a child's phone to hold a line even as the child hops between apps.</span></li>
+        <li><b>Someone in a faith or discipline commitment</b><span>Wants their devices to respect a promise they've made to themselves.</span></li>
+        <li><b>Someone recovering from compulsive use</b><span>Wants an environment that supports the decision they've already made.</span></li>
+        <li><b>An ordinary adult</b><span>Simply doesn't want certain categories showing up on their own device.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How it would actually work — four layers</h2>
+      <p>No single layer catches everything, so you stack them. Each one narrows what the next has to deal with. Content can arrive as a web request, a saved file, inside an app, or straight onto the screen — so you guard all four doors.</p>
+      <ol class="funnel">
+        <li>
+          <span class="role">Network</span>
+          <h3>Clean resolution at the system level</h3>
+          <p>The device routes every lookup through a filtered resolver — and, crucially, forbids apps from tunnelling around it. An app can't do that; an operating system can.</p>
+        </li>
+        <li>
+          <span class="role">Files</span>
+          <h3>Nothing explicit at rest</h3>
+          <p>An on-device model checks stored images and video, so content that arrives by transfer — a drive, a chat, a friend's phone — can't just be sideloaded past the first layer.</p>
+        </li>
+        <li>
+          <span class="role">Apps &amp; sites</span>
+          <h3>Declare what you are — and be held to it</h3>
+          <p>Every app and website declares its content type to the system and honours the user's active policy. Something that lies about what it is loses the capability it lied for.</p>
+        </li>
+        <li class="pinnacle">
+          <span class="role">Vision — the last line</span>
+          <h3>The screen itself knows</h3>
+          <p>Whatever slips past the first three is judged by what it actually <em>is</em>, one step before it's drawn. It's the only layer that doesn't care how the content arrived — and the only one that can catch a live stream or a brand-new site. It also audits the layer above it, which is what makes "declare and be held to it" enforceable. Only whoever owns the display can build it. That is the heart of why this must be a platform standard, not an app.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What a user controls</h2>
+      <p>Independent switches, so the choice is precise — block one thing, allow another.</p>
+      <table class="cats">
+        <tr><th>Category</th><th>What it covers</th></tr>
+        <tr><td>Gore</td><td>Graphic violence and disturbing injury imagery.</td></tr>
+        <tr><td>Suggestive</td><td>Sexually suggestive material — the gateway, not the act.</td></tr>
+        <tr><td>Adult</td><td>Artistic nudity and sex scenes in ordinary film.</td></tr>
+        <tr><td>Pornography</td><td>Explicit material engineered for arousal.</td></tr>
+      </table>
+      <div class="durations">
+        <span>Off</span><span>Temporary</span><span>One week</span><span>One month</span><span>One year</span><span>Permanent commitment</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why the industry, not the individual</h2>
+      <div class="callout">
+        <p style="margin:0">Operating-system and hardware makers already control the network stack, app installation, the file system, and the display pipeline itself. The capability to protect a user belongs where that control already sits. One shared standard — common definitions, user preferences, application requirements, independent testing — with each company free to build its own detection engine and optimise it for its own hardware.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Said honestly</h2>
+      <div class="limits">
+        <p style="margin:0 0 10px"><b>This is not magic.</b> External devices, unsupported apps, compromised systems and certain protected media paths are genuinely hard. Detection will sometimes be wrong in both directions, and that has to be measured openly, not hidden.</p>
+        <p style="margin:0">The claim is narrower and stronger than "perfect": a person should be able to decide what they encounter, and their technology should respect that decision — as reliably as engineering allows.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="draft">Working draft</span>
+    <p style="margin:0">An open proposal. Published for discussion, not as a finished specification. — testingcurator</p>
+  </div>
+</footer>
+</body>
+</html>
