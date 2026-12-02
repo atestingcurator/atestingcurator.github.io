@@ -4,183 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A User-Controlled Content Protection Standard</title>
-<meta name="description" content="A proposal for a shared, operating-system-level standard that lets any user decide what content their own devices are allowed to show them — and have the device actually enforce it.">
+<meta name="description" content="An open proposal for a shared, optional, privacy-preserving content protection capability built into modern operating systems — where the user decides what their device is allowed to show them, and the device actually enforces it.">
 <meta name="author" content="testingcurator">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <style>
   :root{
-    --bg:#fbfaf7;
-    --panel:#ffffff;
-    --ink:#17191c;
-    --muted:#5b6168;
-    --line:#e7e4dc;
-    --accent:#1f6f5c;      /* deep green */
-    --accent-soft:#e7f1ed;
-    --warn:#8a5a12;
-    --warn-soft:#f6eede;
-    --maxw:720px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0f1113; --panel:#15181b; --ink:#eceef0; --muted:#9aa1a8;
-      --line:#262a2f; --accent:#4fb79c; --accent-soft:#17241f; --warn:#d7a650; --warn-soft:#241d10;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0f1113; --panel:#15181b; --ink:#eceef0; --muted:#9aa1a8;
-    --line:#262a2f; --accent:#4fb79c; --accent-soft:#17241f; --warn:#d7a650; --warn-soft:#241d10;
+    --bg:#060a14;
+    --bg-2:#0a1120;
+    --ink:#eaf1ff;
+    --muted:#9fb0cf;
+    --faint:#7b89a9;
+    --line:rgba(120,160,255,.14);
+    --card:rgba(140,175,255,.045);
+    --card-brd:rgba(140,175,255,.12);
+    --accent:#3d8bff;        /* electric blue */
+    --accent-2:#36c3ff;      /* brighter cyan-blue */
+    --accent-soft:rgba(61,139,255,.12);
+    --glow:rgba(61,139,255,.35);
+    --warn:#ffcf6b;
+    --maxw:760px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 50% -140px, rgba(61,139,255,.16), transparent 70%),
+      radial-gradient(800px 500px at 100% 10%, rgba(54,195,255,.07), transparent 60%),
+      var(--bg);
+    font:400 17px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     letter-spacing:.1px;
   }
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
-  header.site{padding:72px 0 28px}
-  .eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 18px}
+
+  header.site{padding:86px 0 30px}
+  .eyebrow{
+    display:inline-block; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent-2); font-weight:700; margin:0 0 20px;
+    padding:6px 13px; border:1px solid var(--card-brd); border-radius:999px;
+    background:var(--card);
+  }
   h1{
-    font-size:clamp(30px,6vw,44px); line-height:1.12; letter-spacing:-.02em;
-    font-weight:800; margin:0 0 20px;
+    font-size:clamp(30px,6.2vw,48px); line-height:1.1; letter-spacing:-.025em;
+    font-weight:800; margin:0 0 22px;
+    background:linear-gradient(180deg,#ffffff,#b9ccf2);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--muted); margin:0 0 34px; max-width:40ch}
+  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--muted); margin:0 0 30px; max-width:46ch}
   blockquote.principle{
-    margin:0 0 10px; padding:22px 24px; background:var(--accent-soft);
-    border-left:4px solid var(--accent); border-radius:0 10px 10px 0;
-    font-size:clamp(18px,2.4vw,21px); font-weight:600; color:var(--ink);
+    margin:0; padding:20px 22px; border-radius:14px;
+    background:var(--accent-soft); border:1px solid var(--card-brd);
+    border-left:3px solid var(--accent);
+    font-size:clamp(17px,2.3vw,20px); font-weight:600; color:#dfeaff;
   }
-  .byline{color:var(--muted); font-size:14px; margin:14px 0 0}
-  main{padding:8px 0 40px}
-  section{padding:34px 0; border-top:1px solid var(--line)}
-  h2{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 20px}
-  h3{font-size:21px; letter-spacing:-.01em; margin:0 0 8px}
-  p{margin:0 0 16px}
-  .one-line{font-size:clamp(19px,2.6vw,23px); font-weight:650; line-height:1.4}
-  ul.cases{list-style:none; margin:0; padding:0; display:grid; gap:12px}
-  ul.cases li{
-    background:var(--panel); border:1px solid var(--line); border-radius:12px;
-    padding:14px 16px; font-size:15.5px;
+  .byline{color:var(--faint); font-size:13.5px; margin:16px 0 0}
+
+  main{padding:10px 0 20px}
+  section{padding:38px 0; border-top:1px solid var(--line)}
+  h2{
+    font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent-2); font-weight:700; margin:0 0 10px;
   }
-  ul.cases li b{display:block; margin-bottom:2px}
-  ul.cases li span{color:var(--muted)}
-  /* funnel */
-  ol.funnel{list-style:none; counter-reset:step; margin:0; padding:0; display:grid; gap:14px}
+  .sec-lead{font-size:clamp(20px,2.7vw,25px); font-weight:700; line-height:1.3; letter-spacing:-.01em; margin:0 0 18px; color:#f2f6ff}
+  p{margin:0 0 16px; color:var(--muted)}
+  p strong,li strong{color:var(--ink); font-weight:650}
+  em{color:#cdddff; font-style:normal; font-weight:600}
+
+  /* frost cards */
+  .cards{display:grid; gap:14px; margin:4px 0 0}
+  .grid-2{grid-template-columns:1fr 1fr}
+  @media(max-width:560px){.grid-2{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-brd);
+    border-radius:16px; padding:18px 18px;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  .card b{display:block; color:var(--ink); font-size:16px; margin-bottom:4px}
+  .card span{color:var(--muted); font-size:15px}
+
+  /* layered funnel */
+  ol.funnel{list-style:none; counter-reset:step; margin:6px 0 0; padding:0; display:grid; gap:14px}
   ol.funnel li{
     counter-increment:step; position:relative;
-    background:var(--panel); border:1px solid var(--line); border-radius:14px;
-    padding:18px 18px 18px 64px;
+    background:var(--card); border:1px solid var(--card-brd); border-radius:16px;
+    padding:20px 20px 20px 66px;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   }
   ol.funnel li::before{
-    content:counter(step); position:absolute; left:16px; top:16px;
-    width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff;
+    content:counter(step); position:absolute; left:18px; top:18px;
+    width:34px; height:34px; border-radius:10px;
+    background:linear-gradient(160deg,var(--accent),#1f5fd0); color:#fff;
     display:grid; place-items:center; font-weight:800; font-size:16px;
+    box-shadow:0 4px 14px rgba(31,95,208,.4);
   }
-  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ol.funnel li::before{color:#0f1113}}
-  :root[data-theme="dark"] ol.funnel li::before{color:#0f1113}
-  ol.funnel .role{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700}
-  ol.funnel h3{margin:2px 0 6px}
-  ol.funnel p{margin:0; font-size:15.5px; color:var(--muted)}
-  .pinnacle{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset}
-  table.cats{width:100%; border-collapse:collapse; font-size:15px; margin-top:4px}
-  table.cats th,table.cats td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
-  table.cats th{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-  table.cats td:first-child{font-weight:700; white-space:nowrap}
-  .durations{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
-  .durations span{font-size:13px; padding:5px 11px; border:1px solid var(--line); border-radius:999px; color:var(--muted)}
-  .callout{background:var(--accent-soft); border-radius:12px; padding:18px 20px; font-size:16px}
-  .limits{background:var(--warn-soft); border-radius:12px; padding:18px 20px; font-size:15.5px}
+  ol.funnel .role{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-2); font-weight:700}
+  ol.funnel h3{margin:3px 0 7px; font-size:19px; color:#f2f6ff; letter-spacing:-.01em}
+  ol.funnel p{margin:0; font-size:15.5px}
+  li.pinnacle{
+    border-color:rgba(61,139,255,.5);
+    box-shadow:0 0 0 1px rgba(61,139,255,.28) inset, 0 0 40px -12px var(--glow);
+  }
+
+  table.cats{width:100%; border-collapse:collapse; font-size:15px; margin:2px 0 0}
+  table.cats th,table.cats td{text-align:left; padding:13px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  table.cats th{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  table.cats td:first-child{font-weight:700; color:var(--ink); white-space:nowrap}
+  table.cats td{color:var(--muted)}
+  .durations{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .durations span{
+    font-size:13px; padding:6px 13px; border:1px solid var(--card-brd); border-radius:999px;
+    color:var(--muted); background:var(--card);
+  }
+  .durations span.hard{color:var(--accent-2); border-color:rgba(54,195,255,.35)}
+
+  .callout{
+    background:linear-gradient(180deg,rgba(61,139,255,.14),rgba(61,139,255,.05));
+    border:1px solid var(--card-brd); border-radius:16px; padding:20px 22px; color:#dbe7ff;
+  }
+  .callout p{color:#dbe7ff; margin:0}
+  .limits{background:var(--card); border:1px solid var(--card-brd); border-radius:16px; padding:20px 22px}
   .limits b{color:var(--warn)}
-  footer{border-top:1px solid var(--line); padding:30px 0 70px; color:var(--muted); font-size:13.5px}
-  footer .draft{display:inline-block; padding:3px 10px; border:1px solid var(--line); border-radius:999px; margin-bottom:12px; letter-spacing:.06em; text-transform:uppercase; font-size:11.5px}
-  a{color:var(--accent)}
+
+  a{color:var(--accent-2); text-decoration:none; border-bottom:1px solid rgba(54,195,255,.3)}
+  a:hover{border-bottom-color:var(--accent-2)}
+
+  footer{border-top:1px solid var(--line); padding:34px 0 80px; color:var(--faint); font-size:13.5px}
+  footer .tag{
+    display:inline-block; padding:4px 12px; border:1px solid var(--card-brd); border-radius:999px;
+    margin-bottom:14px; letter-spacing:.08em; text-transform:uppercase; font-size:11px; color:var(--accent-2);
+    background:var(--card);
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site">
-    <p class="eyebrow">A proposal, open for discussion</p>
-    <h1>The user should decide what their device is allowed to show them.</h1>
-    <p class="lede">A shared, operating-system-level standard for user-controlled content protection — and a device that actually enforces the choice.</p>
-    <blockquote class="principle">Technology should make it easier for human beings to live according to their values, not make them fight their devices to do so.</blockquote>
+    <span class="eyebrow">An open proposal · for discussion</span>
+    <h1>Why isn't content control built into the operating system?</h1>
+    <p class="lede">The companies that make our devices own the whole stack — the network, the files, the apps, and the screen itself. Yet deciding what a device is allowed to show you is still left to a pile of third-party blocker apps. That's backwards.</p>
+    <blockquote class="principle">Technology should make it easier for people to live by their own values — not make them fight their devices to do it.</blockquote>
     <p class="byline">by testingcurator · working draft</p>
   </header>
 
   <main>
 
     <section>
-      <h2>The idea, in one line</h2>
-      <p class="one-line">Let a person choose what they never want to see — and let the operating system, not a pile of blocker apps, be the thing that enforces it.</p>
+      <h2>The problem</h2>
+      <p class="sec-lead">You own the whole stack. Content control is still an app problem.</p>
+      <p>Phones and laptops can recognise faces, translate speech live, spot objects in a photo and block malware before it runs. The platforms underneath them are extraordinary.</p>
+      <p>But if you want some control over what your own device puts in front of you, you're on your own. You install one app for the browser, another for the network, a third for the kids — each one covering a slice, none of them covering the screen itself, and any of them bypassed by simply opening a different app.</p>
+      <p>Independent testing bears this out: the content filters built into today's operating systems are thin and easy to route around. <strong>Why should every person re-solve this, app by app, device by device, when the people who build the platform could solve it once — at the layer that actually controls the device?</strong></p>
     </section>
 
     <section>
       <h2>Who this is for</h2>
-      <p>Different people, different reasons — the same underlying need: a device that respects their decision.</p>
-      <ul class="cases">
-        <li><b>Someone avoiding graphic violence</b><span>Wants to browse, watch and scroll without being ambushed by gore.</span></li>
-        <li><b>A parent</b><span>Wants a child's phone to hold a line even as the child hops between apps.</span></li>
-        <li><b>Someone in a faith or discipline commitment</b><span>Wants their devices to respect a promise they've made to themselves.</span></li>
-        <li><b>Someone recovering from compulsive use</b><span>Wants an environment that supports the decision they've already made.</span></li>
-        <li><b>An ordinary adult</b><span>Simply doesn't want certain categories showing up on their own device.</span></li>
-      </ul>
+      <p class="sec-lead">Different people, different reasons — one shared need: a device that respects the line they drew.</p>
+      <div class="cards grid-2">
+        <div class="card"><b>Someone avoiding graphic violence</b><span>Wants to read, scroll and watch without being ambushed by gore or injury imagery.</span></div>
+        <div class="card"><b>A parent</b><span>Wants a child's device to hold a line even as the child moves between apps.</span></div>
+        <div class="card"><b>Anyone making a personal choice</b><span>Decides, for their own reasons, that a category simply shouldn't appear on their device.</span></div>
+        <div class="card"><b>Someone who wants the internet, minus the ambush</b><span>Wants a normal digital life without certain material arriving unasked.</span></div>
+      </div>
+      <p style="margin-top:16px">The reasons differ and that's the point — this isn't one group's cause. It's a control a device should be able to offer <em>anyone</em>, including protection from pornography for the people who want that, without being built around any single one of them.</p>
     </section>
 
     <section>
-      <h2>How it would actually work — four layers</h2>
-      <p>No single layer catches everything, so you stack them. Each one narrows what the next has to deal with. Content can arrive as a web request, a saved file, inside an app, or straight onto the screen — so you guard all four doors.</p>
+      <h2>What it would be</h2>
+      <p class="sec-lead">Optional. Built in. The user picks what, and for how long.</p>
+      <p>Buy a phone or a laptop and the capability is already there — switched off until you want it. You choose which categories to restrict, and you choose how long the choice holds. No single layer catches everything, so it works as four that back each other up:</p>
       <ol class="funnel">
         <li>
           <span class="role">Network</span>
           <h3>Clean resolution at the system level</h3>
-          <p>The device routes every lookup through a filtered resolver — and, crucially, forbids apps from tunnelling around it. An app can't do that; an operating system can.</p>
+          <p>Every lookup goes through a filtered resolver — and apps are forbidden from tunnelling around it. An app can't enforce that on other apps; the operating system can.</p>
         </li>
         <li>
           <span class="role">Files</span>
-          <h3>Nothing explicit at rest</h3>
-          <p>An on-device model checks stored images and video, so content that arrives by transfer — a drive, a chat, a friend's phone — can't just be sideloaded past the first layer.</p>
+          <h3>Nothing explicit sitting at rest</h3>
+          <p>An on-device model checks stored images and video, so material that arrives by transfer — a drive, a chat, a friend's phone — can't just be sideloaded past the network layer.</p>
         </li>
         <li>
           <span class="role">Apps &amp; sites</span>
           <h3>Declare what you are — and be held to it</h3>
-          <p>Every app and website declares its content type to the system and honours the user's active policy. Something that lies about what it is loses the capability it lied for.</p>
+          <p>Apps and sites declare their content type to the system and honour the active policy. Something that lies about what it serves loses the capability it lied for.</p>
         </li>
         <li class="pinnacle">
-          <span class="role">Vision — the last line</span>
-          <h3>The screen itself knows</h3>
-          <p>Whatever slips past the first three is judged by what it actually <em>is</em>, one step before it's drawn. It's the only layer that doesn't care how the content arrived — and the only one that can catch a live stream or a brand-new site. It also audits the layer above it, which is what makes "declare and be held to it" enforceable. Only whoever owns the display can build it. That is the heart of why this must be a platform standard, not an app.</p>
+          <span class="role">The screen itself — the last line</span>
+          <h3>Judge the pixels, not the promise</h3>
+          <p>Whatever slips past the first three is judged by what it actually <em>is</em>, one step before it's drawn. It's the only layer that doesn't care how the content arrived — the only one that can catch a live stream or a brand-new site, and the only one that can hold the layer above it honest. Only whoever owns the display can build it. This is the heart of why it must be a platform standard, not an app.</p>
         </li>
       </ol>
     </section>
 
     <section>
       <h2>What a user controls</h2>
-      <p>Independent switches, so the choice is precise — block one thing, allow another.</p>
+      <p class="sec-lead">Independent switches, so the choice is precise.</p>
       <table class="cats">
         <tr><th>Category</th><th>What it covers</th></tr>
         <tr><td>Gore</td><td>Graphic violence and disturbing injury imagery.</td></tr>
-        <tr><td>Suggestive</td><td>Sexually suggestive material — the gateway, not the act.</td></tr>
-        <tr><td>Adult</td><td>Artistic nudity and sex scenes in ordinary film.</td></tr>
-        <tr><td>Pornography</td><td>Explicit material engineered for arousal.</td></tr>
+        <tr><td>Suggestive</td><td>Sexually suggestive material — short of the act.</td></tr>
+        <tr><td>Adult</td><td>Nudity and sex scenes in ordinary film and art.</td></tr>
+        <tr><td>Pornography</td><td>Explicit material made to arouse.</td></tr>
       </table>
+      <p style="margin-top:18px">And a duration for each — so a choice can be a passing setting or a standing one:</p>
       <div class="durations">
-        <span>Off</span><span>Temporary</span><span>One week</span><span>One month</span><span>One year</span><span>Permanent commitment</span>
+        <span>Off</span><span>Temporary</span><span>One week</span><span>One month</span><span>One year</span><span class="hard">A standing commitment</span>
       </div>
     </section>
 
     <section>
-      <h2>Why the industry, not the individual</h2>
+      <h2>Why only the platform can do it — and why a local AI</h2>
+      <p class="sec-lead">The usual objection is also the reason this belongs in the OS.</p>
+      <p>The standard argument against device-level filtering is fair: <em>the device can't know the context of content — only the app or website serving it knows what it really is — so filtering belongs with the content provider.</em></p>
+      <p>That's exactly the gap the last layer closes. <strong>A local AI model that reads the actual pixels, one step before they reach the screen, judges content by what it <em>is</em> — not by what an app claims it is.</strong> It needs no cooperation from a provider that might lie, and no cloud that would have to see your screen. That's why the hard part has to live where the screen lives, and why it has to be a model running on the device itself.</p>
+      <p>It also means <strong>protection without surveillance.</strong> The enforcement happens on your device, for you. Nobody has to receive reports on what you browse for this to work — the point is to keep unwanted content from arriving, not to have someone discover afterwards that it did. Private by design, not as a feature bolted on.</p>
+    </section>
+
+    <section>
+      <h2>One standard, not five walled gardens</h2>
       <div class="callout">
-        <p style="margin:0">Operating-system and hardware makers already control the network stack, app installation, the file system, and the display pipeline itself. The capability to protect a user belongs where that control already sits. One shared standard — common definitions, user preferences, application requirements, independent testing — with each company free to build its own detection engine and optimise it for its own hardware.</p>
+        <p>Apple, Google, Microsoft, the Linux community, Samsung and other makers already control the network stack, app installation, the file system and the display pipeline. The capability belongs where that control already sits. One shared foundation — common categories, a model specification, interfaces apps implement, and independent testing — with each company free to build and tune its own engine for its own hardware. If one of them finds an improvement, everyone's users should get it. This is a place where cooperation beats competition — and where governments and researchers can help by setting privacy guardrails and funding the work, not by mandating what anyone must block.</p>
       </div>
     </section>
 
     <section>
       <h2>Said honestly</h2>
       <div class="limits">
-        <p style="margin:0 0 10px"><b>This is not magic.</b> External devices, unsupported apps, compromised systems and certain protected media paths are genuinely hard. Detection will sometimes be wrong in both directions, and that has to be measured openly, not hidden.</p>
-        <p style="margin:0">The claim is narrower and stronger than "perfect": a person should be able to decide what they encounter, and their technology should respect that decision — as reliably as engineering allows.</p>
+        <p style="margin:0 0 12px"><b>This is not magic.</b> External devices, unsupported apps, compromised systems and certain protected media paths are genuinely hard. Detection will sometimes be wrong in both directions, and that has to be measured in the open, not hidden.</p>
+        <p style="margin:0 0 12px"><b>It must not block legitimate learning.</b> A medical student on the strictest setting still needs anatomy, clinical images and sexual-health material. Context and purpose have to count — not merely the presence of a body part. The point is never to stop people learning or working.</p>
+        <p style="margin:0 0 12px"><b>It should be free.</b> The core protection shouldn't cost a subscription, carry ads, or turn anyone's private preferences into data to sell.</p>
+        <p style="margin:0"><b>The claim is narrow and strong.</b> Not "perfect" — but that a person should be able to decide what they encounter on their own device, and have the device respect it as reliably as engineering allows.</p>
       </div>
     </section>
 
@@ -189,8 +245,8 @@
 
 <footer>
   <div class="wrap">
-    <span class="draft">Working draft</span>
-    <p style="margin:0">An open proposal. Published for discussion, not as a finished specification. — testingcurator</p>
+    <span class="tag">Working draft</span>
+    <p style="margin:0">An open proposal, published for discussion — not a finished specification. — testingcurator</p>
   </div>
 </footer>
 </body>
