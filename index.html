@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A User-Controlled Content Protection Standard</title>
-<meta name="description" content="An open proposal for a shared, optional, privacy-preserving content protection capability built into modern operating systems — where the user decides what their device is allowed to show them, and the device actually enforces it.">
+<title>Content Control Belongs in the Operating System</title>
+<meta name="description" content="A design proposal: content filtering is handled at the app layer, where it cannot work. It belongs in the operating system, enforced by a local model that reads the screen — and specified as one shared standard across devices.">
 <meta name="author" content="testingcurator">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
@@ -51,7 +51,7 @@
     background:linear-gradient(180deg,#ffffff,#b9ccf2);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--muted); margin:0 0 30px; max-width:46ch}
+  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--muted); margin:0 0 30px; max-width:48ch}
   blockquote.principle{
     margin:0; padding:20px 22px; border-radius:14px;
     background:var(--accent-soft); border:1px solid var(--card-brd);
@@ -70,19 +70,6 @@
   p{margin:0 0 16px; color:var(--muted)}
   p strong,li strong{color:var(--ink); font-weight:650}
   em{color:#cdddff; font-style:normal; font-weight:600}
-
-  /* frost cards */
-  .cards{display:grid; gap:14px; margin:4px 0 0}
-  .grid-2{grid-template-columns:1fr 1fr}
-  @media(max-width:560px){.grid-2{grid-template-columns:1fr}}
-  .card{
-    background:var(--card);
-    border:1px solid var(--card-brd);
-    border-radius:16px; padding:18px 18px;
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-  }
-  .card b{display:block; color:var(--ink); font-size:16px; margin-bottom:4px}
-  .card span{color:var(--muted); font-size:15px}
 
   /* layered funnel */
   ol.funnel{list-style:none; counter-reset:step; margin:6px 0 0; padding:0; display:grid; gap:14px}
@@ -124,8 +111,14 @@
     border:1px solid var(--card-brd); border-radius:16px; padding:20px 22px; color:#dbe7ff;
   }
   .callout p{color:#dbe7ff; margin:0}
-  .limits{background:var(--card); border:1px solid var(--card-brd); border-radius:16px; padding:20px 22px}
-  .limits b{color:var(--warn)}
+
+  ul.specs{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:12px}
+  ul.specs li{
+    background:var(--card); border:1px solid var(--card-brd); border-radius:14px;
+    padding:15px 17px; font-size:15.5px; color:var(--muted);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  ul.specs li b{color:var(--ink); font-weight:700}
 
   a{color:var(--accent-2); text-decoration:none; border-bottom:1px solid rgba(54,195,255,.3)}
   a:hover{border-bottom-color:var(--accent-2)}
@@ -142,9 +135,9 @@
 <div class="wrap">
 
   <header class="site">
-    <span class="eyebrow">An open proposal · for discussion</span>
-    <h1>Why isn't content control built into the operating system?</h1>
-    <p class="lede">The companies that make our devices own the whole stack — the network, the files, the apps, and the screen itself. Yet deciding what a device is allowed to show you is still left to a pile of third-party blocker apps. That's backwards.</p>
+    <span class="eyebrow">A design proposal</span>
+    <h1>Content control belongs in the operating system.</h1>
+    <p class="lede">Today it's handled by third-party apps, at the one layer where it can't actually work. This is a design for moving it to the layer that can — enforced by a model that runs on the device — and specifying it as one shared standard across platforms.</p>
     <blockquote class="principle">Technology should make it easier for people to live by their own values — not make them fight their devices to do it.</blockquote>
     <p class="byline">by testingcurator · working draft</p>
   </header>
@@ -152,92 +145,71 @@
   <main>
 
     <section>
-      <h2>The problem</h2>
-      <p class="sec-lead">You own the whole stack. Content control is still an app problem.</p>
-      <p>Phones and laptops can recognise faces, translate speech live, spot objects in a photo and block malware before it runs. The platforms underneath them are extraordinary.</p>
-      <p>But if you want some control over what your own device puts in front of you, you're on your own. You install one app for the browser, another for the network, a third for the kids — each one covering a slice, none of them covering the screen itself, and any of them bypassed by simply opening a different app.</p>
-      <p>Independent testing bears this out: the content filters built into today's operating systems are thin and easy to route around. <strong>Why should every person re-solve this, app by app, device by device, when the people who build the platform could solve it once — at the layer that actually controls the device?</strong></p>
+      <h2>The claim</h2>
+      <p class="sec-lead">App-layer filtering is defeatable by design. Enforcement can only live where the screen lives.</p>
+      <p>A blocker app controls one app. Open another and it's gone — a different browser, a file off a drive, a live stream, a site that launched this morning. The app layer never sees the whole device, so filtering there is a patch, not a control.</p>
+      <p>One thing sees everything a device displays: <strong>the operating system that draws the screen.</strong> That is where enforcement has to live.</p>
+      <p>And one thing can judge content honestly: <strong>a model that reads the actual pixels on their way to the screen</strong> — not an app's claim about what it's serving. It needs no cooperation from a source that might lie, and no cloud that would have to see your screen. It runs on the device. That is the whole idea.</p>
     </section>
 
     <section>
-      <h2>Who this is for</h2>
-      <p class="sec-lead">Different people, different reasons — one shared need: a device that respects the line they drew.</p>
-      <div class="cards grid-2">
-        <div class="card"><b>Someone avoiding graphic violence</b><span>Wants to read, scroll and watch without being ambushed by gore or injury imagery.</span></div>
-        <div class="card"><b>A parent</b><span>Wants a child's device to hold a line even as the child moves between apps.</span></div>
-        <div class="card"><b>Anyone making a personal choice</b><span>Decides, for their own reasons, that a category simply shouldn't appear on their device.</span></div>
-        <div class="card"><b>Someone who wants the internet, minus the ambush</b><span>Wants a normal digital life without certain material arriving unasked.</span></div>
-      </div>
-      <p style="margin-top:16px">The reasons differ and that's the point — this isn't one group's cause. It's a control a device should be able to offer <em>anyone</em>, including protection from pornography for the people who want that, without being built around any single one of them.</p>
-    </section>
-
-    <section>
-      <h2>What it would be</h2>
-      <p class="sec-lead">Optional. Built in. The user picks what, and for how long.</p>
-      <p>Buy a phone or a laptop and the capability is already there — switched off until you want it. You choose which categories to restrict, and you choose how long the choice holds. No single layer catches everything, so it works as four that back each other up:</p>
+      <h2>The architecture</h2>
+      <p class="sec-lead">Four layers. Each one narrows what the next has to handle.</p>
       <ol class="funnel">
         <li>
           <span class="role">Network</span>
-          <h3>Clean resolution at the system level</h3>
-          <p>Every lookup goes through a filtered resolver — and apps are forbidden from tunnelling around it. An app can't enforce that on other apps; the operating system can.</p>
+          <h3>Filtered resolution, no way around it</h3>
+          <p>Every lookup resolves through a filtered resolver, and apps are forbidden from tunnelling past it. An app can't enforce that on other apps. The operating system can.</p>
         </li>
         <li>
           <span class="role">Files</span>
-          <h3>Nothing explicit sitting at rest</h3>
-          <p>An on-device model checks stored images and video, so material that arrives by transfer — a drive, a chat, a friend's phone — can't just be sideloaded past the network layer.</p>
+          <h3>Nothing explicit at rest</h3>
+          <p>An on-device model checks stored images and video. Content that arrives by transfer — a drive, a chat, another phone — can't sideload past the network layer.</p>
         </li>
         <li>
           <span class="role">Apps &amp; sites</span>
-          <h3>Declare what you are — and be held to it</h3>
-          <p>Apps and sites declare their content type to the system and honour the active policy. Something that lies about what it serves loses the capability it lied for.</p>
+          <h3>Declare what you are, and be held to it</h3>
+          <p>Apps and sites declare their content type to the system and honour the active policy. Anything that lies loses the capability it lied for.</p>
         </li>
         <li class="pinnacle">
-          <span class="role">The screen itself — the last line</span>
+          <span class="role">The screen — the last line</span>
           <h3>Judge the pixels, not the promise</h3>
-          <p>Whatever slips past the first three is judged by what it actually <em>is</em>, one step before it's drawn. It's the only layer that doesn't care how the content arrived — the only one that can catch a live stream or a brand-new site, and the only one that can hold the layer above it honest. Only whoever owns the display can build it. This is the heart of why it must be a platform standard, not an app.</p>
+          <p>Whatever passes the first three is judged by what it <em>is</em>, one pass before it's drawn. The only layer that doesn't care how content arrived — the only one that catches a live stream or a day-old site, and the only one that can hold the declaration layer honest. Only whoever owns the display can build it. This is why it is a platform standard, not an app.</p>
         </li>
       </ol>
     </section>
 
     <section>
-      <h2>What a user controls</h2>
-      <p class="sec-lead">Independent switches, so the choice is precise.</p>
+      <h2>What the user controls</h2>
+      <p class="sec-lead">Four categories, independent. A duration on each.</p>
       <table class="cats">
         <tr><th>Category</th><th>What it covers</th></tr>
         <tr><td>Gore</td><td>Graphic violence and disturbing injury imagery.</td></tr>
-        <tr><td>Suggestive</td><td>Sexually suggestive material — short of the act.</td></tr>
+        <tr><td>Suggestive</td><td>Sexually suggestive material, short of the act.</td></tr>
         <tr><td>Adult</td><td>Nudity and sex scenes in ordinary film and art.</td></tr>
         <tr><td>Pornography</td><td>Explicit material made to arouse.</td></tr>
       </table>
-      <p style="margin-top:18px">And a duration for each — so a choice can be a passing setting or a standing one:</p>
       <div class="durations">
         <span>Off</span><span>Temporary</span><span>One week</span><span>One month</span><span>One year</span><span class="hard">A standing commitment</span>
       </div>
     </section>
 
     <section>
-      <h2>Why only the platform can do it — and why a local AI</h2>
-      <p class="sec-lead">The usual objection is also the reason this belongs in the OS.</p>
-      <p>The standard argument against device-level filtering is fair: <em>the device can't know the context of content — only the app or website serving it knows what it really is — so filtering belongs with the content provider.</em></p>
-      <p>That's exactly the gap the last layer closes. <strong>A local AI model that reads the actual pixels, one step before they reach the screen, judges content by what it <em>is</em> — not by what an app claims it is.</strong> It needs no cooperation from a provider that might lie, and no cloud that would have to see your screen. That's why the hard part has to live where the screen lives, and why it has to be a model running on the device itself.</p>
-      <p>It also means <strong>protection without surveillance.</strong> The enforcement happens on your device, for you. Nobody has to receive reports on what you browse for this to work — the point is to keep unwanted content from arriving, not to have someone discover afterwards that it did. Private by design, not as a feature bolted on.</p>
-    </section>
-
-    <section>
-      <h2>One standard, not five walled gardens</h2>
+      <h2>One standard, not one vendor</h2>
       <div class="callout">
-        <p>Apple, Google, Microsoft, the Linux community, Samsung and other makers already control the network stack, app installation, the file system and the display pipeline. The capability belongs where that control already sits. One shared foundation — common categories, a model specification, interfaces apps implement, and independent testing — with each company free to build and tune its own engine for its own hardware. If one of them finds an improvement, everyone's users should get it. This is a place where cooperation beats competition — and where governments and researchers can help by setting privacy guardrails and funding the work, not by mandating what anyone must block.</p>
+        <p>Apple, Google, Microsoft, the Linux community, Samsung and other makers already control the network stack, app installation, the file system and the display pipeline. The capability belongs where that control already sits. One shared foundation — common categories, a model specification, interfaces apps implement, independent testing — and each company builds and tunes its own engine for its own hardware. Find an improvement, everyone's users get it. This is where cooperation beats competition; governments and researchers help by setting privacy guardrails and funding the work, not by mandating what anyone must block.</p>
       </div>
     </section>
 
     <section>
-      <h2>Said honestly</h2>
-      <div class="limits">
-        <p style="margin:0 0 12px"><b>This is not magic.</b> External devices, unsupported apps, compromised systems and certain protected media paths are genuinely hard. Detection will sometimes be wrong in both directions, and that has to be measured in the open, not hidden.</p>
-        <p style="margin:0 0 12px"><b>It must not block legitimate learning.</b> A medical student on the strictest setting still needs anatomy, clinical images and sexual-health material. Context and purpose have to count — not merely the presence of a body part. The point is never to stop people learning or working.</p>
-        <p style="margin:0 0 12px"><b>It should be free.</b> The core protection shouldn't cost a subscription, carry ads, or turn anyone's private preferences into data to sell.</p>
-        <p style="margin:0"><b>The claim is narrow and strong.</b> Not "perfect" — but that a person should be able to decide what they encounter on their own device, and have the device respect it as reliably as engineering allows.</p>
-      </div>
+      <h2>Constraints</h2>
+      <ul class="specs">
+        <li><b>Local.</b> The model runs on the device. Nothing about what you see leaves it.</li>
+        <li><b>Optional.</b> Off by default. The owner turns it on and sets it.</li>
+        <li><b>Free.</b> Core protection carries no subscription, no ads, and no selling of anyone's preferences.</li>
+        <li><b>Context-aware.</b> A medical student on the strictest setting still gets anatomy and clinical images. Purpose counts, not merely the presence of a body part.</li>
+        <li><b>Honest about limits.</b> External devices, protected media paths and false positives are real. Measured in the open, not hidden. The claim is not "perfect" — it is that a person can decide what their device shows them, and the device respects it as reliably as engineering allows.</li>
+      </ul>
     </section>
 
   </main>
@@ -246,7 +218,7 @@
 <footer>
   <div class="wrap">
     <span class="tag">Working draft</span>
-    <p style="margin:0">An open proposal, published for discussion — not a finished specification. — testingcurator</p>
+    <p style="margin:0">An open design proposal, published for discussion — not a finished specification. — testingcurator</p>
   </div>
 </footer>
 </body>
